@@ -76,6 +76,43 @@
   font-size: 15px;
 }
 
+/* On wide screens the photo would be stretched and blurry.
+   Instead, show it sharp in a centred column, with a soft blurred copy
+   filling the sides. */
+@media (min-width: 720px) {
+  .welcome,
+  .auth {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #061a34;
+  }
+
+  .welcome::before,
+  .auth::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    z-index: -2;
+    background: url("../images/sign-in-bg.jpg") center / cover no-repeat;
+    filter: blur(28px) brightness(0.55);
+  }
+
+  .welcome::after,
+  .auth::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: -1;
+    width: min(480px, 100%);
+    transform: translateX(-50%);
+    background: url("../images/sign-in-bg.jpg") center top / cover no-repeat;
+    box-shadow: 0 0 80px 40px rgba(6, 26, 52, 0.6);
+  }
+}
+
 /* Sign in form sits on a white panel over the photo */
 
 .auth {

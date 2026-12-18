@@ -118,6 +118,11 @@ h3 {
   outline-offset: 2px;
 }
 
+/* Anything marked "hidden" stays hidden, even if a component sets display. */
+[hidden] {
+  display: none !important;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
