@@ -4,26 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YYZ Studios – Plan. Dance. Repeat.</title>
-  <meta name="description" content="YYZ Studios helps dancers manage classes, crew rehearsals, performances and competitions in one place.">
+  <meta name="description" content="YYZ Studios is a schedule app for dancers. See your classes, crew rehearsals, performances and competitions in one place.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/welcome.js"></script>
 </head>
 <body>
-  <div class="app">
-    <main class="sign-in">
-      <div class="sign-in__brand">
-        <h1 class="sign-in__logo">YYZ</h1>
-        <p class="sign-in__studios">STUDIOS</p>
-        <p class="sign-in__tagline">Plan. Dance. Repeat.</p>
-      </div>
+  <main class="welcome" id="main">
+    <div class="welcome__brand">
+      <h1 class="welcome__logo">YYZ</h1>
+      <p class="welcome__studios">STUDIOS</p>
+      <p class="welcome__tagline">Plan. Dance. Repeat.</p>
+      <p class="welcome__intro">Your classes, crew rehearsals, performances and competitions, all in one schedule.</p>
+    </div>
 
-      <div class="sign-in__actions">
-        <a class="button-primary" href="home.html">Get Started</a>
-        <a class="sign-in__link" href="home.html">Sign In</a>
-      </div>
-    </main>
-  </div>
+    <div class="welcome__actions">
+      <a class="btn btn--primary js-start" href="signin.html?mode=create">Get Started</a>
+      <a class="welcome__link js-signin" href="signin.html">Sign In</a>
+    </div>
+  </main>
 </body>
 </html>

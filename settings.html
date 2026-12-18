@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings – YYZ Studios</title>
+  <meta name="description" content="Change your name, choose which reminders you get, and set how your calendar opens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/settings.js"></script>
+</head>
+<body data-page="settings" data-title="Settings" data-back="profile.html">
+  <div class="app">
+    <div class="app__main">
+      <main class="page" id="main">
+        <div class="page-head">
+          <h1>Notifications and preferences</h1>
+          <p>Changes are saved as soon as you make them.</p>
+        </div>
+
+        <div class="two-col">
+          <div>
+            <section aria-labelledby="account-title">
+              <h2 class="section__head" id="account-title">Account</h2>
+              <form class="card panel form js-account" novalidate>
+                <div class="field">
+                  <label class="field__label" for="set-name">First name</label>
+                  <input class="input" id="set-name" type="text" maxlength="30" required autocomplete="given-name">
+                  <p class="field__hint">This is the name in your Home greeting.</p>
+                  <p class="field__error" id="set-name-error"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="set-email">Email</label>
+                  <input class="input" id="set-email" type="email" autocomplete="email">
+                  <p class="field__error" id="set-email-error"></p>
+                </div>
+                <button class="btn btn--primary" type="submit">Save Changes</button>
+              </form>
+            </section>
+
+            <section class="section" aria-labelledby="prefs-title">
+              <h2 class="section__head" id="prefs-title">Calendar</h2>
+              <div class="card panel">
+                <div class="field">
+                  <label class="field__label" for="set-view">When I open my schedule, show</label>
+                  <select class="input js-setting" id="set-view" data-key="defaultView">
+                    <option value="week">One week</option>
+                    <option value="month">The full month</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div>
+            <section id="notifications" aria-labelledby="notify-title">
+              <h2 class="section__head" id="notify-title">Notifications</h2>
+              <div class="card settings-group">
+                <label class="switch-row">
+                  <span class="switch-row__text">
+                    <span class="switch-row__title">Class reminders</span>
+                    <span class="switch-row__sub">A reminder 1 hour before each class or rehearsal</span>
+                  </span>
+                  <span class="switch"><input class="js-setting" type="checkbox" data-key="reminders"><span class="switch__track"></span></span>
+                </label>
+                <label class="switch-row">
+                  <span class="switch-row__text">
+                    <span class="switch-row__title">Crew updates</span>
+                    <span class="switch-row__sub">When your crew adds or moves a rehearsal</span>
+                  </span>
+                  <span class="switch"><input class="js-setting" type="checkbox" data-key="crewUpdates"><span class="switch__track"></span></span>
+                </label>
+                <label class="switch-row">
+                  <span class="switch-row__text">
+                    <span class="switch-row__title">Overlap alerts</span>
+                    <span class="switch-row__sub">A warning when a new event clashes with another</span>
+                  </span>
+                  <span class="switch"><input class="js-setting" type="checkbox" data-key="overlapAlerts"><span class="switch__track"></span></span>
+                </label>
+              </div>
+            </section>
+
+            <section class="section" aria-labelledby="data-title">
+              <h2 class="section__head" id="data-title">Prototype data</h2>
+              <div class="card panel">
+                <p class="page__intro">Remove the events, sign-ups and tickets you added, and go back to the sample schedule.</p>
+                <button class="btn btn--danger js-reset" type="button">Reset my data</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

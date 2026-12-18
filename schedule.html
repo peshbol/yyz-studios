@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule – YYZ Studios</title>
+  <meta name="description" content="See your classes, crew rehearsals and events by week or month, spot overlapping times and add new events.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/schedule.js"></script>
+</head>
+<body data-page="schedule" data-title="Schedule" data-back="home.html">
+  <div class="app">
+    <div class="app__main">
+      <main class="page" id="main">
+        <div class="page-head">
+          <h1>Your schedule</h1>
+          <p>Plan your classes, rehearsals and events. Days with overlapping times are marked in red.</p>
+        </div>
+
+        <div class="pill-row" role="group" aria-label="Whose schedule to show">
+          <button class="pill js-view" type="button" data-view="mine" aria-pressed="true">My Schedule</button>
+          <button class="pill js-view" type="button" data-view="crew" aria-pressed="false">My Crew</button>
+        </div>
+
+        <div class="schedule-layout section">
+          <div class="schedule-layout__side">
+            <section class="card calendar" aria-label="Calendar">
+              <div class="calendar__head">
+                <button class="calendar__nav js-prev" type="button" aria-label="Previous week">
+                  <svg width="22" height="22" aria-hidden="true"><use href="#i-back"/></svg>
+                </button>
+                <h2 class="calendar__title js-month" aria-live="polite">Month</h2>
+                <button class="calendar__nav js-next" type="button" aria-label="Next week">
+                  <svg width="22" height="22" aria-hidden="true"><use href="#i-next"/></svg>
+                </button>
+              </div>
+              <div class="calendar__grid js-weekdays" aria-hidden="true"></div>
+              <div class="calendar__grid js-days"></div>
+              <button class="section__link calendar__toggle js-toggle" type="button">View full month</button>
+              <p class="calendar__legend">
+                <span><span class="legend-dot"></span>Events</span>
+                <span><span class="legend-dot legend-dot--red"></span>Overlapping times</span>
+              </p>
+            </section>
+
+            <button class="btn btn--outline btn--block section js-add" type="button">
+              <svg width="18" height="18" aria-hidden="true"><use href="#i-plus"/></svg>
+              Add Event
+            </button>
+          </div>
+
+          <section aria-label="Events" class="js-agenda" aria-live="polite"></section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="add-dialog" aria-labelledby="add-title">
+    <form class="dialog__inner form" id="add-form" method="dialog" novalidate>
+      <div class="dialog__head">
+        <h2 id="add-title">Add an event</h2>
+        <button class="icon-button js-cancel" type="button" aria-label="Close" style="color:var(--navy)">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="ev-title">Name</label>
+        <input class="input" id="ev-title" type="text" maxlength="40" required placeholder="For example: Private lesson">
+        <p class="field__error" id="ev-title-error"></p>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="ev-type">Type</label>
+        <select class="input" id="ev-type">
+          <option value="class">Class (blue)</option>
+          <option value="crew">Crew rehearsal (pink)</option>
+          <option value="event">Performance or competition (green)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="ev-date">Date</label>
+        <input class="input" id="ev-date" type="date" required>
+        <p class="field__error" id="ev-date-error"></p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label class="field__label" for="ev-start">Starts</label>
+          <input class="input" id="ev-start" type="time" required value="18:00">
+          <p class="field__error" id="ev-start-error"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="ev-end">Ends</label>
+          <input class="input" id="ev-end" type="time" required value="19:00">
+          <p class="field__error" id="ev-end-error"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="ev-place">Place <span class="field__hint">(optional)</span></label>
+        <input class="input" id="ev-place" type="text" maxlength="50" placeholder="For example: Cre8 · Studio 1">
+      </div>
+
+      <div class="dialog__actions">
+        <button class="btn btn--outline js-cancel" type="button">Cancel</button>
+        <button class="btn btn--primary" type="submit">Save Event</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

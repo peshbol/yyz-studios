@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Crew – YYZ Studios</title>
+  <meta name="description" content="Your dance crew in one place: upcoming rehearsals, performances and competitions, and the people you dance with.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/crew.js"></script>
+</head>
+<body data-page="crew" data-title="My Crew" data-back="home.html">
+  <div class="app">
+    <div class="app__main">
+      <div class="crew-hero" role="img" aria-label="Dancers performing under blue stage lights">
+        <span class="crew-hero__star"><svg width="34" height="34" aria-hidden="true"><use href="#i-star"/></svg></span>
+      </div>
+
+      <main class="page" id="main">
+        <div class="pill-row">
+          <a class="pill" href="schedule.html?view=crew">Crew Schedule</a>
+          <button class="pill js-switch" type="button" aria-haspopup="dialog">Switch Crew</button>
+        </div>
+
+        <div class="page-head section">
+          <h1 class="js-crew-name">My Crew</h1>
+          <p class="js-crew-meta"></p>
+        </div>
+
+        <div class="crew-layout">
+          <section aria-labelledby="crew-events-title">
+            <h2 class="section__head" id="crew-events-title">Upcoming Crew Events</h2>
+            <ul class="event-list js-crew-events"></ul>
+            <a class="btn btn--outline btn--block section" href="schedule.html?view=crew">View Full Crew Schedule</a>
+          </section>
+
+          <section aria-labelledby="members-title">
+            <h2 class="section__head" id="members-title">Members</h2>
+            <div class="members js-members"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="dialog" id="switch-dialog" aria-labelledby="switch-title">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 id="switch-title">Switch crew</h2>
+        <button class="icon-button js-close" type="button" aria-label="Close" style="color:var(--navy)">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+      <p class="page__intro">Choose which crew’s schedule you want to see.</p>
+      <ul class="crew-switch__list js-crew-options" role="radiogroup" aria-labelledby="switch-title"></ul>
+    </div>
+  </dialog>
+</body>
+</html>

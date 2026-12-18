@@ -4,120 +4,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home – YYZ Studios</title>
+  <meta name="description" content="Your week at a glance: today's classes, crew rehearsals, performances and competitions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/home.js"></script>
 </head>
-<body>
-  <!-- Icon set (one place, reused with <use>) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3.5" y="4.5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M8 2.5v4M16 2.5v4M7.5 13h2M11 13h2M14.5 13h2M7.5 16.5h2M11 16.5h2M14.5 16.5h2"/>
-      </symbol>
-      <symbol id="i-crew" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="16" cy="7" r="3.5"/><circle cx="7" cy="9" r="2.8"/><circle cx="25" cy="9" r="2.8"/>
-        <path d="M9.5 20.5c0-4 2.9-6.5 6.5-6.5s6.5 2.5 6.5 6.5M2 20.5c0-3.2 2.2-5.3 5-5.3 1.2 0 2.2.3 3 .9M30 20.5c0-3.2-2.2-5.3-5-5.3-1.2 0-2.2.3-3 .9"/>
-      </symbol>
-      <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/>
-      </symbol>
-      <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M7 3.5h10v5a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.5v1.5A3 3 0 0 0 7.5 10M17 5.5h2.5v1.5a3 3 0 0 1-3 3"/><path d="M12 13.5v3.5M8.5 20.5h7l-.8-3.5H9.3z"/><path d="M10.6 6.6l1.4-.9 1.4.9-.4 1.6h-2z" stroke-width="1.2"/>
-      </symbol>
-      <symbol id="i-ticket" viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M2.5 6.5h23v3.2a2.3 2.3 0 0 0 0 4.6v3.2h-23v-3.2a2.3 2.3 0 0 0 0-4.6z"/><path d="M8 10h9M8 13.5h6M19.5 6.5v11" stroke-dasharray="0"/>
-      </symbol>
-      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round">
-        <path d="M4 10.5L12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/>
-      </symbol>
-      <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>
-      </symbol>
-      <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-        <circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="9.5" r="3.3"/><path d="M5.8 18.6c1.3-2.6 3.6-4 6.2-4s4.9 1.4 6.2 4"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <div class="app app--home">
-    <main class="home" id="main">
+<body data-page="home">
+  <div class="app">
+    <div class="app__main">
       <header class="hero">
-        <p class="hero__logo">YYZ✦</p>
-        <p class="hero__studios">STUDIOS</p>
-        <h1 class="hero__greeting">Good morning, Kat! <span aria-hidden="true">👋</span></h1>
+        <span class="logo"><span class="logo__mark">YYZ✦</span><span class="logo__word">STUDIOS</span></span>
+        <h1 class="hero__greeting js-greeting">Hello! <span aria-hidden="true">👋</span></h1>
         <p class="hero__sub">Here's what's on your schedule this week.</p>
-        <button class="hero__button" type="button" data-soon="The calendar">View Calendar</button>
+        <a class="btn btn--primary" href="schedule.html">View Calendar</a>
       </header>
 
-      <section class="section" aria-labelledby="activities-title">
-        <div class="section__head">
-          <h2 class="section__title" id="activities-title">Activities</h2>
-        </div>
-        <p class="visually-hidden">Choose a tile to show only that kind of event below. Choose it again to show all events.</p>
-        <ul class="tiles">
-          <li>
-            <button class="tile" type="button" data-filter="today" aria-pressed="false">
-              <span class="tile__icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-calendar"/></svg></span>
-              <span class="tile__count" data-count="today">0</span>
-              <span class="tile__label">Today’s schedule</span>
-            </button>
-          </li>
-          <li>
-            <button class="tile" type="button" data-filter="crew" aria-pressed="false">
-              <span class="tile__icon"><svg width="30" height="22" aria-hidden="true"><use href="#i-crew"/></svg></span>
-              <span class="tile__count" data-count="crews">2</span>
-              <span class="tile__label">Crew(s)</span>
-            </button>
-          </li>
-          <li>
-            <button class="tile" type="button" data-filter="performance" aria-pressed="false">
-              <span class="tile__icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-star"/></svg></span>
-              <span class="tile__count" data-count="performance">0</span>
-              <span class="tile__label">Performances</span>
-            </button>
-          </li>
-          <li>
-            <button class="tile" type="button" data-filter="competition" aria-pressed="false">
-              <span class="tile__icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-trophy"/></svg></span>
-              <span class="tile__count" data-count="competition">0</span>
-              <span class="tile__label">Competition</span>
-            </button>
-          </li>
-        </ul>
-      </section>
+      <main class="page" id="main">
+        <section class="section" aria-labelledby="activities-title">
+          <div class="section__head">
+            <h2 id="activities-title">Activities</h2>
+            <span class="page__intro" style="margin:0">Tap a tile to filter</span>
+          </div>
+          <ul class="tiles js-tiles"></ul>
+        </section>
 
-      <section class="section" aria-labelledby="events-title">
-        <div class="section__head">
-          <h2 class="section__title" id="events-title">All events</h2>
-          <button class="section__link" type="button" id="view-all">View All</button>
-        </div>
-        <ul class="events" id="events" aria-live="polite"></ul>
-      </section>
-    </main>
-
-    <nav class="tabbar" aria-label="Main">
-      <a class="tabbar__item" href="home.html" aria-current="page">
-        <svg width="24" height="24" aria-hidden="true"><use href="#i-home"/></svg>Home
-      </a>
-      <button class="tabbar__item" type="button" data-soon="The Schedule screen">
-        <svg width="24" height="24" aria-hidden="true"><use href="#i-calendar"/></svg>Schedule
-      </button>
-      <button class="tabbar__item" type="button" data-soon="The Crew screen">
-        <svg width="32" height="24" aria-hidden="true"><use href="#i-crew"/></svg>Crew
-      </button>
-      <button class="tabbar__item" type="button" data-soon="The Discover screen">
-        <svg width="24" height="24" aria-hidden="true"><use href="#i-compass"/></svg>Discover
-      </button>
-      <button class="tabbar__item" type="button" data-soon="The Profile screen">
-        <svg width="24" height="24" aria-hidden="true"><use href="#i-user"/></svg>Profile
-      </button>
-    </nav>
-
-    <div class="toast" id="toast" role="status"></div>
+        <section class="section" aria-labelledby="events-title">
+          <div class="section__head">
+            <h2 id="events-title" class="js-events-title">Upcoming events</h2>
+            <a class="section__link" href="schedule.html">View All</a>
+          </div>
+          <ul class="event-list event-list--grid js-events" aria-live="polite"></ul>
+        </section>
+      </main>
+    </div>
   </div>
-
-  <script src="js/home.js"></script>
 </body>
 </html>

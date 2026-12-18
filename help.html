@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help &amp; Support – YYZ Studios</title>
+  <meta name="description" content="Answers to common questions about YYZ Studios, a form to contact us, and information about the app.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/help.js"></script>
+</head>
+<body data-page="help" data-title="Help &amp; Support" data-back="profile.html">
+  <div class="app">
+    <div class="app__main">
+      <main class="page" id="main">
+        <div class="page-head">
+          <h1>How can we help?</h1>
+          <p>Find a quick answer below, or send us a message.</p>
+        </div>
+
+        <div class="two-col">
+          <section aria-labelledby="faq-title">
+            <h2 class="section__head" id="faq-title">Common questions</h2>
+            <div class="faq">
+              <details class="card">
+                <summary>How do I add a class or rehearsal?</summary>
+                <p>Open Schedule and select Add Event. Choose a name, type, date and time. Your event appears on the calendar straight away.</p>
+              </details>
+              <details class="card">
+                <summary>What do the colours mean?</summary>
+                <p>Blue is for classes, pink is for crew rehearsals, and green is for performances and competitions.</p>
+              </details>
+              <details class="card">
+                <summary>What does the red warning mean?</summary>
+                <p>It means two events happen at the same time. Days with overlapping events also have a red dot on the calendar.</p>
+              </details>
+              <details class="card">
+                <summary>How do I switch to another crew?</summary>
+                <p>Open My Crew and select Switch Crew. Your crew schedule will then show that crew’s events.</p>
+              </details>
+              <details class="card" id="account">
+                <summary>I forgot my password. What do I do?</summary>
+                <p>In the full app, you would get a reset link by email. In this prototype, you can sign in with any email and a password of at least 6 characters.</p>
+              </details>
+            </div>
+          </section>
+
+          <section aria-labelledby="contact-title">
+            <h2 class="section__head" id="contact-title">Contact us</h2>
+            <form class="card panel form js-contact" novalidate>
+              <div class="field">
+                <label class="field__label" for="c-email">Your email</label>
+                <input class="input" id="c-email" type="email" required autocomplete="email">
+                <p class="field__error" id="c-email-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="c-topic">Topic</label>
+                <select class="input" id="c-topic">
+                  <option>A question about my schedule</option>
+                  <option>A problem with my crew</option>
+                  <option>An idea for the app</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="c-message">Message</label>
+                <textarea class="input" id="c-message" required minlength="10"></textarea>
+                <p class="field__error" id="c-message-error"></p>
+              </div>
+              <button class="btn btn--primary" type="submit">Send Message</button>
+              <p class="form__status js-sent" tabindex="-1" hidden>Thanks! Your message was sent. We usually reply within 2 days.</p>
+            </form>
+          </section>
+        </div>
+
+        <section class="section about" id="about" aria-labelledby="about-title">
+          <h2 class="section__head" id="about-title">About YYZ Studios</h2>
+          <div class="card panel">
+            <p>YYZ Studios helps dancers manage a busy schedule. It brings classes, crew rehearsals, performances and competitions into one place, so you can see your whole week at a glance.</p>
+            <p>It started with the YYZ dance crew, whose members book classes at several studios and often have rehearsals that overlap.</p>
+            <p class="field__hint">Version 1.0 prototype · Designed and built by Kat Gallego.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

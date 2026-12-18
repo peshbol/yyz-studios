@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign In – YYZ Studios</title>
+  <meta name="description" content="Sign in to YYZ Studios, or create an account to start planning your dance schedule.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/signin.js"></script>
+</head>
+<body>
+  <div class="auth">
+    <div class="auth__top">
+      <a href="index.html" aria-label="Back to the welcome page">
+        <span class="logo"><span class="logo__mark">YYZ✦</span><span class="logo__word" style="color:#dbeaff">STUDIOS</span></span>
+      </a>
+    </div>
+
+    <main class="auth__panel" id="main">
+      <h1 class="js-heading">Welcome back</h1>
+      <p class="page__intro js-intro">Sign in to see your schedule.</p>
+
+      <form class="form" id="auth-form" novalidate>
+        <div class="field js-name-field" hidden>
+          <label class="field__label" for="name">First name</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="given-name" maxlength="30">
+          <p class="field__error" id="name-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+          <p class="field__error" id="email-error"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+          <p class="field__hint">At least 6 characters. This is a prototype, so nothing is sent anywhere.</p>
+          <p class="field__error" id="password-error"></p>
+        </div>
+
+        <button class="btn btn--primary btn--block js-submit" type="submit">Sign In</button>
+      </form>
+
+      <p class="auth__switch js-switch">New to YYZ Studios? <a href="signin.html?mode=create">Create an account</a></p>
+      <p class="auth__switch"><a href="help.html#account">Forgot your password?</a></p>
+    </main>
+  </div>
+</body>
+</html>

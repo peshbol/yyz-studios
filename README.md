@@ -2,27 +2,52 @@
 
 **Plan. Dance. Repeat.**
 
-YYZ Studios is an app that helps dancers manage a busy schedule. It puts classes, crew rehearsals, performances and competitions in one place.
+YYZ Studios is a schedule app for dancers. It puts classes, crew rehearsals, performances and competitions in one place, and warns you when two of them overlap.
 
-This is the interim build for INTR2002. Two screens from the Figma wireframes are coded:
+Live prototype: https://peshbol.github.io/yyz-studios/
 
-- **Sign in** (`index.html`) – the welcome screen. "Get Started" and "Sign In" open the Home screen.
-- **Home** (`home.html`) – greeting, activity summary and the list of upcoming events.
+## Screens
 
-## What works
+| Page | What you can do |
+| --- | --- |
+| `index.html` | Welcome screen |
+| `signin.html` | Sign in, or create an account (`?mode=create`) |
+| `home.html` | Greeting, activity summary and upcoming events. Tap a tile to filter. |
+| `schedule.html` | Week or month calendar, events by day, overlap warnings, add and remove events |
+| `crew.html` | Your crew's events and members. Switch between crews. |
+| `discover.html` | Search and filter classes, workshops and events |
+| `details.html?id=…` | Details for one class or event. Add a class to your schedule, or get tickets for a show. |
+| `profile.html` | Your profile and shortcuts |
+| `settings.html` | Name, notification switches, calendar preference, reset data |
+| `help.html` | Common questions, contact form, about the app |
 
-- Event cards are colour coded by type: blue for classes, pink for crew, green for events.
-- Tap an activity tile (Today's schedule, Crew, Performances, Competition) to show only those events. Tap it again, or tap "View All", to show everything.
-- The activity counts are worked out from the event list.
-- The tab bar and "View Calendar" show a short message for screens that will be coded in the final project.
-- Works on a phone. On a computer, the app is shown in a phone-sized frame.
+## How the user journey connects
 
-## Built with
+1. Welcome → Create account → Home
+2. Discover → a class → **Add to my schedule** → it appears on Home and Schedule
+3. Schedule → **Add Event** → a red warning shows if it overlaps with something
+4. My Crew → **Switch Crew** → the crew schedule changes
+5. Settings → change your name → the Home greeting changes
 
-Plain HTML, CSS and JavaScript. No build step.
+Changes are saved in the browser (localStorage), so they carry from page to page.
 
-## Next steps
+## How the code is organized
 
-- Code the Schedule, Crew, Discover and Profile screens.
-- Make the calendar interactive.
-- Let users add events and save them.
+```
+css/
+  base.css          colours, type, page layout
+  components.css    shared parts: top bar, navigation, buttons, cards, forms
+  pages.css         styles for one page only
+js/
+  components.js     shared layout (navigation, menu), event card, form checks
+  data.js           sample schedule, crews, classes and events
+  dates.js          date and time helpers
+  events.js         combines all events and finds overlaps
+  store.js          saves the user's changes
+  pages/            one small script per page
+images/             four photos, each under 30 KB
+```
+
+Each page only holds its own content. Navigation, the menu and the event card are written once in `components.js` and reused on every page.
+
+Built with HTML, CSS and JavaScript. No build step or libraries.

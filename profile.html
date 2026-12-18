@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile – YYZ Studios</title>
+  <meta name="description" content="Your YYZ Studios profile, with shortcuts to your schedule, crew, notifications, settings and help.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/profile.js"></script>
+</head>
+<body data-page="profile" data-title="Profile" data-back="home.html">
+  <div class="app">
+    <div class="app__main">
+      <main class="page" id="main">
+        <div class="profile-layout">
+          <section class="profile-card" aria-label="About you">
+            <span class="profile-card__avatar" aria-hidden="true">
+              <svg width="96" height="96"><use href="#i-user"/></svg>
+            </span>
+            <h1 class="profile-card__name js-name">Your profile</h1>
+            <p class="profile-card__roles">Dancer · Teacher · Student</p>
+            <div class="card profile-stats js-stats"></div>
+          </section>
+
+          <nav aria-label="Profile shortcuts">
+            <ul class="row-list">
+              <li><a class="card row-link" href="schedule.html">
+                <span class="row-link__icon"><svg width="18" height="18" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+                <span class="row-link__text"><span class="row-link__title">My Schedule</span><span class="row-link__sub">Your classes and events</span></span>
+                <svg class="row-link__chevron" width="20" height="20" aria-hidden="true"><use href="#i-next"/></svg>
+              </a></li>
+              <li><a class="card row-link" href="crew.html">
+                <span class="row-link__icon"><svg width="22" height="18" aria-hidden="true"><use href="#i-crew"/></svg></span>
+                <span class="row-link__text"><span class="row-link__title">My Crew</span><span class="row-link__sub">Crew details and members</span></span>
+                <svg class="row-link__chevron" width="20" height="20" aria-hidden="true"><use href="#i-next"/></svg>
+              </a></li>
+              <li><a class="card row-link" href="settings.html#notifications">
+                <span class="row-link__icon"><svg width="18" height="18" aria-hidden="true"><use href="#i-bell"/></svg></span>
+                <span class="row-link__text"><span class="row-link__title">Notifications</span><span class="row-link__sub">Reminders and updates</span></span>
+                <svg class="row-link__chevron" width="20" height="20" aria-hidden="true"><use href="#i-next"/></svg>
+              </a></li>
+              <li><a class="card row-link" href="settings.html">
+                <span class="row-link__icon"><svg width="18" height="18" aria-hidden="true"><use href="#i-gear"/></svg></span>
+                <span class="row-link__text"><span class="row-link__title">Settings</span><span class="row-link__sub">Preferences and privacy</span></span>
+                <svg class="row-link__chevron" width="20" height="20" aria-hidden="true"><use href="#i-next"/></svg>
+              </a></li>
+              <li><a class="card row-link" href="help.html">
+                <span class="row-link__icon"><svg width="18" height="18" aria-hidden="true"><use href="#i-help"/></svg></span>
+                <span class="row-link__text"><span class="row-link__title">Help &amp; Support</span><span class="row-link__sub">Get help with YYZ Studios</span></span>
+                <svg class="row-link__chevron" width="20" height="20" aria-hidden="true"><use href="#i-next"/></svg>
+              </a></li>
+              <li><a class="card row-link" href="help.html#about">
+                <span class="row-link__icon"><svg width="18" height="18" aria-hidden="true"><use href="#i-info"/></svg></span>
+                <span class="row-link__text"><span class="row-link__title">About YYZ Studios</span><span class="row-link__sub">App information</span></span>
+                <svg class="row-link__chevron" width="20" height="20" aria-hidden="true"><use href="#i-next"/></svg>
+              </a></li>
+            </ul>
+            <div class="logout">
+              <button class="btn btn--outline js-logout-main" type="button">Log Out</button>
+            </div>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discover – YYZ Studios</title>
+  <meta name="description" content="Find dance classes, workshops, online tutorials and upcoming shows, and add them to your schedule in one tap.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/discover.js"></script>
+</head>
+<body data-page="discover" data-title="Discover" data-back="home.html">
+  <div class="app">
+    <div class="app__main">
+      <header class="discover-hero">
+        <h1>Find Your Next Class</h1>
+        <p>Explore classes, workshops and events near you.</p>
+        <a class="btn btn--primary" href="#results">Browse Classes</a>
+      </header>
+
+      <main class="page" id="main">
+        <form class="search js-search-form" role="search">
+          <label class="visually-hidden" for="search">Search classes, workshops and events</label>
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-search"/></svg>
+          <input class="input js-search" id="search" type="search" placeholder="Search by name, style or studio" autocomplete="off">
+        </form>
+
+        <div class="pill-row section" role="group" aria-label="Type">
+          <button class="pill js-group" type="button" data-group="classes" aria-pressed="true">Classes</button>
+          <button class="pill js-group" type="button" data-group="workshops" aria-pressed="false">Workshops</button>
+          <button class="pill js-group" type="button" data-group="competitions" aria-pressed="false">Competitions</button>
+        </div>
+
+        <section class="section" aria-labelledby="categories-title">
+          <div class="section__head">
+            <h2 id="categories-title">Popular Categories</h2>
+            <button class="section__link js-all-styles" type="button">See All</button>
+          </div>
+          <ul class="categories js-categories"></ul>
+        </section>
+
+        <section class="section" id="results" aria-labelledby="results-title">
+          <div class="section__head">
+            <h2 id="results-title" class="js-results-title">Classes</h2>
+          </div>
+          <ul class="listing-grid js-results" aria-live="polite"></ul>
+        </section>
+
+        <section class="section" aria-labelledby="online-title">
+          <div class="section__head">
+            <h2 id="online-title">Online Tutorials</h2>
+            <button class="section__link js-see-workshops" type="button">See All</button>
+          </div>
+          <ul class="listing-grid js-online"></ul>
+        </section>
+
+        <section class="section" aria-labelledby="upcoming-title">
+          <div class="section__head">
+            <h2 id="upcoming-title">Upcoming Events</h2>
+            <button class="section__link js-see-events" type="button">See All</button>
+          </div>
+          <ul class="listing-grid js-upcoming"></ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
